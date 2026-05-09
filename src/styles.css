@@ -1,0 +1,344 @@
+:root {
+  color-scheme: dark;
+  font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(219, 201, 125, 0.14), transparent 28%),
+    linear-gradient(180deg, #1b2119 0%, #10140f 45%, #0b0d0a 100%);
+  color: #f1ebd1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+}
+
+.page-shell {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.page-atmosphere {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(234, 182, 83, 0.16), transparent 26%),
+    radial-gradient(circle at 82% 18%, rgba(239, 220, 140, 0.13), transparent 21%),
+    radial-gradient(circle at 50% 74%, rgba(67, 101, 45, 0.2), transparent 38%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.hero-grid,
+.note-panel {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-grid {
+  display: grid;
+  width: 100%;
+  max-width: 100%;
+  grid-template-columns: minmax(300px, 430px) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.story-panel,
+.scene-frame,
+.note-card {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid rgba(220, 206, 155, 0.16);
+  background: linear-gradient(180deg, rgba(20, 26, 18, 0.88), rgba(10, 14, 10, 0.88));
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+}
+
+.story-panel {
+  padding: 2rem;
+  border-radius: 30px;
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  color: #cdc372;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(3.2rem, 6vw, 5.8rem);
+  line-height: 0.93;
+}
+
+.title-line {
+  display: block;
+}
+
+.intro,
+.project-note,
+.viewer-description,
+.rotation-prompt,
+.fallback-copy p,
+.note-card p {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.intro {
+  margin: 1.2rem 0 0.85rem;
+  color: #f4eed4;
+  font-size: 1.02rem;
+}
+
+.project-note {
+  margin: 0 0 1.5rem;
+  color: #c8c5a6;
+}
+
+.controls-card {
+  padding: 1rem 1.1rem 1.15rem;
+  border-radius: 24px;
+  background: rgba(123, 130, 84, 0.09);
+  border: 1px solid rgba(210, 201, 145, 0.12);
+}
+
+.controls-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  color: #efe6bf;
+  font-weight: 600;
+}
+
+.controls-heading.sub {
+  margin-top: 1.1rem;
+  margin-bottom: 0.55rem;
+}
+
+.reset-button {
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.reset-button {
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(231, 224, 176, 0.28);
+  background: rgba(17, 21, 14, 0.75);
+  color: #f4eccc;
+  cursor: pointer;
+}
+
+.reset-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(242, 228, 156, 0.55);
+}
+
+.viewer-description {
+  margin: 1rem 0 0.2rem;
+  color: #d7d1af;
+}
+
+.rotation-prompt {
+  margin: 0;
+  color: #aaaf86;
+  font-size: 0.95rem;
+}
+
+.hair-mode-group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.hair-mode-button {
+  display: grid;
+  gap: 0.18rem;
+  width: 100%;
+  padding: 0.82rem 0.9rem;
+  border: 1px solid rgba(231, 224, 176, 0.18);
+  border-radius: 18px;
+  background: rgba(8, 12, 8, 0.5);
+  color: #eee6bf;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.hair-mode-button span {
+  font-weight: 700;
+}
+
+.hair-mode-button small {
+  color: #b9bc8c;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.hair-mode-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(242, 228, 156, 0.48);
+}
+
+.hair-mode-button[aria-pressed="true"] {
+  border-color: rgba(245, 218, 128, 0.7);
+  background:
+    radial-gradient(circle at top left, rgba(231, 184, 83, 0.22), transparent 54%),
+    rgba(76, 64, 28, 0.34);
+  box-shadow: inset 0 0 0 1px rgba(255, 242, 181, 0.08);
+}
+
+.scene-panel {
+  min-width: 0;
+}
+
+.scene-frame {
+  position: relative;
+  height: 720px;
+  border-radius: 34px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 70% 30%, rgba(214, 211, 145, 0.18), transparent 18%),
+    radial-gradient(circle at 14% 58%, rgba(227, 170, 82, 0.15), transparent 18%),
+    linear-gradient(180deg, #182018 0%, #10150f 100%);
+}
+
+.grendel-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fallback-copy {
+  display: grid;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 1.25rem 1.4rem 1.5rem;
+  background: rgba(10, 14, 10, 0.82);
+}
+
+.fallback-copy h2,
+.note-card h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.note-panel {
+  margin-top: 1.4rem;
+}
+
+.note-card {
+  border-radius: 30px;
+  padding: 1.7rem 1.8rem;
+  max-width: 1180px;
+}
+
+.note-card p {
+  max-width: 90ch;
+  color: #d8d1b2;
+}
+
+@media (max-width: 1080px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scene-frame {
+    height: 620px;
+  }
+}
+
+@media (max-width: 720px) {
+  h1 {
+    font-size: 3.4rem;
+  }
+
+  .page-shell {
+    padding: 1rem 0.75rem;
+  }
+
+  .story-panel,
+  .scene-frame,
+  .note-card {
+    width: 100%;
+  }
+
+  .story-panel,
+  .note-card {
+    padding: 1.3rem;
+    border-radius: 24px;
+  }
+
+  .scene-frame {
+    height: 460px;
+    border-radius: 24px;
+  }
+
+  .controls-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hair-mode-button {
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .reset-button {
+    transition: none;
+  }
+
+  .hair-mode-button {
+    transition: none;
+  }
+}
